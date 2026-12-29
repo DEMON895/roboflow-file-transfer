@@ -1,0 +1,343 @@
+<Window
+    x:Class="Roboflow.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="ROBOFLOW">
+    <Grid Background="#101216" Padding="26,22" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                <Border Width="5" Height="42" Background="#E34B4B" CornerRadius="3"/>
+                <StackPanel Spacing="2">
+                    <TextBlock Text="ROBOFLOW" FontSize="27" FontWeight="Bold"
+                               Foreground="#F4F5F7" CharacterSpacing="2"/>
+                    <TextBlock Text="FILE TRANSFER WORKSPACE" Foreground="#8D98A7"
+                               FontSize="11" FontWeight="SemiBold" CharacterSpacing="1.2"/>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8"
+                        VerticalAlignment="Center">
+                <Border Background="#332022" BorderBrush="#643236" BorderThickness="1"
+                        CornerRadius="8" Padding="12,8">
+                    <TextBlock Text="COPY MODE" Foreground="#F08080" FontSize="11"
+                               FontWeight="SemiBold" CharacterSpacing="0.5"/>
+                </Border>
+                <Border Background="#1A2028" BorderBrush="#2A323E" BorderThickness="1"
+                        CornerRadius="8" Padding="12,8">
+                    <TextBlock Text="ENGINE  /  ROBOCOPY" Foreground="#C7CFDA"
+                               FontSize="11" FontWeight="SemiBold"/>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" RowSpacing="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="2.2*"/>
+                <RowDefinition Height="1*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.2*"/>
+                    <ColumnDefinition Width="0.8*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="#181C23" BorderBrush="#292F39"
+                        BorderThickness="1" CornerRadius="14" Padding="18">
+                    <Border.Transitions>
+                        <TransitionCollection>
+                            <EntranceThemeTransition FromVerticalOffset="10"/>
+                        </TransitionCollection>
+                    </Border.Transitions>
+                    <Grid RowSpacing="12">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Spacing="3">
+                                <TextBlock Text="SOURCE ITEMS" Foreground="#F4F5F7"
+                                           FontWeight="SemiBold" FontSize="14" CharacterSpacing="0.5"/>
+                                <TextBlock Text="Choose files and folders, or drop them into the list"
+                                           Foreground="#929DAC" FontSize="12"/>
+                            </StackPanel>
+                            <Border Grid.Column="1" Background="#222832" CornerRadius="7"
+                                    Padding="10,6" VerticalAlignment="Center">
+                                <TextBlock x:Name="SourceCountText" Text="0 ITEMS"
+                                           Foreground="#D3DAE4" FontSize="10"
+                                           FontWeight="SemiBold"/>
+                            </Border>
+                        </Grid>
+
+                        <Grid Grid.Row="1" AllowDrop="True"
+                              DragOver="SourcesList_DragOver"
+                              Drop="SourcesList_Drop">
+                            <ListView x:Name="SourcesList"
+                                      SelectionMode="Multiple"
+                                      SelectionChanged="SourcesList_SelectionChanged"
+                                      AllowDrop="True"
+                                      Background="#12161C"
+                                      BorderBrush="#242A33"
+                                      BorderThickness="1"
+                                      DragLeave="SourcesList_DragLeave"
+                                      Padding="4">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Padding="9,8" ColumnSpacing="11">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="34"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Background="#2A2420" CornerRadius="8"
+                                                    Width="34" Height="34">
+                                                <TextBlock Text="{Binding KindLabel}" FontSize="8"
+                                                           FontWeight="Bold" Foreground="#EAB96B"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                                <TextBlock Text="{Binding DisplayName}" Foreground="#F0F2F5"
+                                                           FontWeight="SemiBold"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Path}" Foreground="#8E99A8"
+                                                           FontSize="10"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <Border Grid.Column="2" Background="#242B35"
+                                                    CornerRadius="6" Padding="7,4"
+                                                    VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding TransferStatus}"
+                                                           Foreground="#D8DEE8" FontSize="9"
+                                                           FontWeight="SemiBold"/>
+                                            </Border>
+                                            <TextBlock Grid.Column="3" Text="{Binding KindLabel}"
+                                                       Foreground="#8E99A8" FontSize="9"
+                                                       FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                            <StackPanel x:Name="EmptySourcesHint" HorizontalAlignment="Center"
+                                        VerticalAlignment="Center" Spacing="7"
+                                        IsHitTestVisible="False">
+                                <TextBlock Text="Your source list is empty" TextAlignment="Center"
+                                           Foreground="#C8D0DA" FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock Text="Drop files or folders here, or use the buttons below"
+                                           TextAlignment="Center" Foreground="#818B99" FontSize="11"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Grid.Row="2" ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="CalculateSizeButton" Content="Calculate size"
+                                    Click="CalculateSize_Click"
+                                    Background="#252B34" BorderBrush="#343C48"
+                                    Foreground="#E7EBF0" Padding="13,8"/>
+                            <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">
+                                <TextBlock x:Name="ScanStatusText" Text="Size not calculated"
+                                           Foreground="#A0AAB8" FontSize="11"
+                                           TextTrimming="CharacterEllipsis"/>
+                                <ProgressBar x:Name="ScanProgressBar" Minimum="0" Maximum="100"
+                                             Value="0" Height="4" Visibility="Collapsed"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="AddFilesButton" Content="ADD FILES"
+                                    Click="AddFiles_Click" Background="#252B34"
+                                    BorderBrush="#343C48" Foreground="#E7EBF0"
+                                    FontSize="11" FontWeight="SemiBold" Padding="14,9"/>
+                            <Button x:Name="AddFolderButton" Content="ADD FOLDER"
+                                    Click="AddFolder_Click" Background="#252B34"
+                                    BorderBrush="#343C48" Foreground="#E7EBF0"
+                                    FontSize="11" FontWeight="SemiBold" Padding="14,9"/>
+                            <Button x:Name="RemoveSelectedButton" Content="REMOVE SELECTED" Click="RemoveSelected_Click"
+                                    IsEnabled="False"
+                                    Background="Transparent" BorderBrush="Transparent"
+                                    Foreground="#AAB3BF" FontSize="11"
+                                    FontWeight="SemiBold" Padding="12,9"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Column="1" RowSpacing="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="#181C23" BorderBrush="#292F39"
+                            BorderThickness="1" CornerRadius="14" Padding="14">
+                        <Border.Transitions>
+                            <TransitionCollection>
+                                <EntranceThemeTransition FromVerticalOffset="10"/>
+                            </TransitionCollection>
+                        </Border.Transitions>
+                        <Grid RowSpacing="8">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Spacing="3">
+                                <TextBlock Text="DESTINATION" Foreground="#F4F5F7"
+                                           FontWeight="SemiBold" FontSize="14"
+                                           CharacterSpacing="0.5"/>
+                                <TextBlock Text="Choose where the selected items will go"
+                                           Foreground="#929DAC" FontSize="12"/>
+                            </StackPanel>
+                            <Border Grid.Row="1" Background="#12161C" BorderBrush="#242A33"
+                                    BorderThickness="1" CornerRadius="8" Padding="12,10">
+                                <TextBlock x:Name="DestinationText" Text="No destination selected"
+                                           Foreground="#C8D0DA" TextWrapping="Wrap"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <Button x:Name="ChooseDestinationButton" Grid.Row="2" Content="CHOOSE DESTINATION"
+                                    Click="ChooseDestination_Click"
+                                    HorizontalAlignment="Stretch"
+                                    Background="#252B34" BorderBrush="#343C48"
+                                    Foreground="#E7EBF0" FontSize="11"
+                                    FontWeight="SemiBold" Padding="14,9"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Row="1" Background="#181C23" BorderBrush="#292F39"
+                            BorderThickness="1" CornerRadius="14" Padding="14">
+                        <Border.Transitions>
+                            <TransitionCollection>
+                                <EntranceThemeTransition FromVerticalOffset="10"/>
+                            </TransitionCollection>
+                        </Border.Transitions>
+                        <Grid RowSpacing="7">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Spacing="3">
+                                <TextBlock Text="PERFORMANCE" Foreground="#F4F5F7"
+                                           FontWeight="SemiBold" FontSize="14"
+                                           CharacterSpacing="0.5"/>
+                                <TextBlock Text="Tune the Robocopy worker pool"
+                                           Foreground="#929DAC" FontSize="12"/>
+                            </StackPanel>
+                            <Grid Grid.Row="1" ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="104"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Spacing="3" VerticalAlignment="Center">
+                                    <TextBlock Text="Worker threads" Foreground="#D8DEE8"
+                                               FontWeight="SemiBold"/>
+                                    <TextBlock Text="More threads may not be faster."
+                                               Foreground="#929DAC" FontSize="11"/>
+                                </StackPanel>
+                                <NumberBox x:Name="ThreadCountBox" Grid.Column="1"
+                                           Minimum="1" Maximum="128" Value="8"
+                                           SpinButtonPlacementMode="Compact"/>
+                            </Grid>
+                            <TextBlock Grid.Row="2"
+                                       Text="Restartable copy · junctions skipped · link targets not followed"
+                                       Foreground="#828D9B" FontSize="10"
+                                       TextWrapping="Wrap" VerticalAlignment="Bottom"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <Border Grid.Row="1" Background="#181C23" BorderBrush="#292F39"
+                    BorderThickness="1" CornerRadius="14" Padding="18">
+                <Border.Transitions>
+                    <TransitionCollection>
+                        <EntranceThemeTransition FromVerticalOffset="10"/>
+                    </TransitionCollection>
+                </Border.Transitions>
+                <Grid RowSpacing="11">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="TRANSFER OUTPUT" Foreground="#F4F5F7"
+                                       FontWeight="SemiBold" FontSize="14"
+                                       CharacterSpacing="0.5"/>
+                            <TextBlock Text="Live Robocopy activity and run summary"
+                                       Foreground="#929DAC" FontSize="11"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Background="#20262E" CornerRadius="7"
+                                Padding="11,6" VerticalAlignment="Center">
+                            <TextBlock x:Name="StatusText" Text="IDLE"
+                                       Foreground="#C8D0DA" FontSize="10"
+                                       FontWeight="SemiBold"/>
+                        </Border>
+                    </Grid>
+                    <ProgressBar x:Name="TransferProgress" Grid.Row="1"
+                                 Minimum="0" Maximum="100" Value="0" Height="5"/>
+                    <TextBlock x:Name="TransferDetailText" Grid.Row="2"
+                               Text="Waiting to transfer"
+                               Foreground="#A0AAB8" FontSize="11"
+                               TextTrimming="CharacterEllipsis"/>
+                    <TextBox x:Name="LogTextBox" Grid.Row="3"
+                             IsReadOnly="True" AcceptsReturn="True"
+                             TextWrapping="NoWrap" FontFamily="Consolas"
+                             FontSize="11" Background="#11151A"
+                             Foreground="#C8D0DB" BorderThickness="0"
+                             Padding="12,10"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Border Width="7" Height="7" Background="#E34B4B" CornerRadius="4"/>
+                <TextBlock Text="ROBOFLOW  /  V0.1" Foreground="#8993A1"
+                           FontSize="10" FontWeight="SemiBold" CharacterSpacing="0.8"/>
+                <TextBlock Text="COPY ONLY" Foreground="#697482" FontSize="10"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+            <Button x:Name="CancelButton" Grid.Column="1" Content="CANCEL TRANSFER"
+                    Click="CancelTransfer_Click" IsEnabled="False"
+                    Background="#242932" BorderBrush="#363E49"
+                    Foreground="#D5DBE3" FontSize="11" FontWeight="SemiBold"
+                    Padding="16,10"/>
+            <Button x:Name="RetryButton" Grid.Column="2" Content="RETRY INCOMPLETE"
+                    Click="RetryIncomplete_Click" IsEnabled="False"
+                    Background="#252B34" BorderBrush="#343C48"
+                    Foreground="#E7EBF0" FontSize="11"
+                    FontWeight="SemiBold" Padding="16,10"/>
+            <Button x:Name="StartButton" Grid.Column="3" Content="START TRANSFER"
+                    Click="StartTransfer_Click"
+                    Background="#E34B4B" BorderBrush="#E34B4B"
+                    Foreground="White" FontSize="11"
+                    FontWeight="Bold" CharacterSpacing="0.4" Padding="20,10"/>
+        </Grid>
+    </Grid>
+</Window>
